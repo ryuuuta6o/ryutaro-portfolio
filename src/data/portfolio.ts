@@ -36,6 +36,7 @@ export type Project = {
   status?: Localized;
   featured?: boolean;
   caseStudy?: ProjectCaseStudy;
+  screens?: { image: string; caption: Localized }[];
 };
 
 export const identity = {
@@ -347,6 +348,11 @@ const projectEntries: Project[] = [
     tags: [{ ja: "業務設計", en: "Workflow design" }, { ja: "AI活用", en: "AI-assisted build" }, { ja: "人による確認", en: "Human review" }],
     badge: { ja: "業務フロー図", en: "Workflow diagram" },
     status: { ja: "自分の実務で実運用", en: "In use in my own work" },
+    screens: [
+      { image: "/sites/ryutaro/settlement-intake.jpg", caption: { ja: "受付の入力。スクリーンショットからの自動入力にも対応しています。", en: "Case intake, with autofill from a screenshot." } },
+      { image: "/sites/ryutaro/settlement-roles.jpg", caption: { ja: "役割、集金者、内訳を案件ごとに設定します。", en: "Roles, collector, and breakdown are set per case." } },
+      { image: "/sites/ryutaro/settlement-dashboard.jpg", caption: { ja: "未精算の支払い指示をまとめて確認します。", en: "Unsettled payment instructions in one view." } },
+    ],
     caseStudy: {
       sections: [
         {

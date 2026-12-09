@@ -99,6 +99,20 @@ function EvidenceImage({ evidence, locale, zoomed = false }: { evidence: Project
   );
 }
 
+function CaseScreens({ screens, locale }: { screens: NonNullable<Project["screens"]>; locale: Locale }) {
+  return (
+    <div className="case-screens">
+      <p>{locale === "ja" ? "実際の画面の抜粋です。名前や金額などはぼかしています。画像を押すと拡大します。" : "Excerpts from the live screens, with names and amounts blurred. Select an image to enlarge it."}</p>
+      <div>{screens.map((screen) => (
+        <figure key={screen.image}>
+          <a href={screen.image} target="_blank" rel="noopener noreferrer"><img src={screen.image} alt={screen.caption[locale]} loading="lazy" /></a>
+          <figcaption>{screen.caption[locale]}</figcaption>
+        </figure>
+      ))}</div>
+    </div>
+  );
+}
+
 function ProjectDialog({
   project,
   locale,
@@ -234,6 +248,7 @@ function ProjectDialog({
             </div>
           )}
           {project.featured && projectImage}
+          {project.screens && <div className="dialog-screens"><CaseScreens screens={project.screens} locale={locale} /></div>}
           {project.caseStudy && (
             <div className="case-study">
               <div className="case-study-sections">
@@ -473,6 +488,7 @@ export function PortfolioSite({ locale }: { locale: Locale }) {
                   <button className="note-link" type="button" onClick={(event) => openProject(project, event.currentTarget)}>{casesIntro[locale].detail}<ArrowUpRight size={16} /></button>
                 </div>
                 <figure className="agent-figure"><div><img src={project.image} alt={project.alt[locale]} loading="lazy" /></div><figcaption>{item.caption[locale]}</figcaption></figure>
+                {project.screens && <CaseScreens screens={project.screens} locale={locale} />}
               </article>;
             })}
           </div>

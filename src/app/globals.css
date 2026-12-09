@@ -493,3 +493,17 @@ img { display: block; max-width: 100%; }
   .request-terms > div { grid-template-columns: 1fr; gap: 4px; }
   .agent-story dl > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* 実際の画面の抜粋 */
+.case-screens { grid-column: 1 / -1; min-width: 0; }
+.case-screens > p { margin: 0 0 12px; color: #afc5cb; font-size: 13px; line-height: 1.7; }
+.case-screens > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case-screens figure { margin: 0; min-width: 0; }
+.case-screens a { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #304c51; background: #f6f5f0; }
+.case-screens img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.case-screens figcaption { margin-top: 8px; color: #c8d9dd; font-size: 13px; line-height: 1.6; }
+.dialog-screens { padding: 0 35px 26px; }
+@media (max-width: 700px) {
+  .case-screens > div { grid-template-columns: 1fr; }
+  .dialog-screens { padding: 0 19px 20px; }
+}
