@@ -6,7 +6,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Check,
   ChevronDown,
   ExternalLink,
   Maximize2,
@@ -16,12 +15,13 @@ import {
 } from "lucide-react";
 import { MotionBackdrop } from "./MotionBackdrop";
 import { useSiteMotion } from "./useSiteMotion";
-import { careerInterests, copy, identity, projects, skills, type Locale, type Project, type ProjectEvidence } from "@/data/recruit-portfolio";
+import { careerInterests, copy, identity, projects, type Locale, type Project, type ProjectEvidence } from "@/data/recruit-portfolio";
 
-import { agentCases, agentIntro } from "@/data/agent-workflows";
+import { casesIntro, featuredCases } from "@/data/agent-workflows";
+import { career, industries, industryCopy, requestGuide, statusLabels } from "@/data/work-guide";
 import { workProfiles } from "@/data/work-profiles";
 
-const anchors = ["agents", "about", "skills", "projects", "contact"] as const;
+const anchors = ["industries", "cases", "projects", "request", "about"] as const;
 
 function RoleText({ locale }: { locale: Locale }) {
   if (locale === "en") return <>{identity.roles.en}</>;
@@ -42,7 +42,7 @@ function ProjectCard({
 }) {
   const t = copy[locale];
   return (
-    <article className={`project-card reveal${project.featured ? " featured-project" : ""}`} data-motion-index={index}>
+    <article className="project-card reveal" data-motion-index={index % 2}>
       <div className="project-media">
         {project.image ? <img src={project.image} alt={project.alt[locale]} loading="lazy" /> : <p style={{ padding: "3rem", textAlign: "center" }}>{project.badge[locale]}</p>}
         <button
@@ -75,21 +75,14 @@ function ProjectCard({
         <span className="project-image-badge">{project.badge[locale]}</span>
       </div>
       <div className="project-card-copy">
-        {project.featured && <span className="section-kicker">{t.featuredLabel}</span>}
         <div className="project-label-row">
           <span className="project-category">{project.category[locale]}</span>
-          <span className="project-number">/ {project.number}</span>
         </div>
         <h3>{project.cardTitle?.[locale] ?? project.title[locale]}</h3>
         <p className="project-summary">{project.summary[locale]}</p>
         <div className="tag-row">
           {project.tags.map((tag) => <span className="tag" key={tag.ja}>{tag[locale]}</span>)}
         </div>
-        {project.featured && (
-          <button className="outline-action featured-project-action" type="button" onClick={(event) => onExpand(project, event.currentTarget)}>
-            {t.viewDetails} <ArrowRight size={16} />
-          </button>
-        )}
       </div>
     </article>
   );
@@ -175,7 +168,7 @@ function ProjectDialog({
     }}>
       <div className="project-dialog" role="dialog" aria-modal="true" aria-label={t.modalLabel + " : " + project.title[locale]} ref={dialogRef}>
         <div className="dialog-topline">
-          <span>{project.category[locale]} / {project.number}</span>
+          <span>{project.category[locale]}</span>
           <button className="dialog-close" type="button" ref={closeRef} onClick={onClose} aria-label={t.close}>
             <X size={21} strokeWidth={1.8} />
           </button>
@@ -278,36 +271,6 @@ function ProjectDialog({
       </div>
     </div>
   );
-}
-
-function CountedStat({ value, label, stopped }: { value: string; label: string; stopped: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || stopped) {
-      if (node) node.textContent = value;
-      return;
-    }
-    let frame = 0;
-    const target = Number(value);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const progress = Math.min((now - start) / 2000, 1);
-        node.textContent = String(Math.floor(target * progress));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    }, { rootMargin: "0px 0px -100px 0px", threshold: 0 });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value, stopped]);
-  return <div className="stat reveal"><strong aria-label={value} ref={ref}>{value}</strong><span>{label}</span></div>;
 }
 
 export function PortfolioSite({ locale }: { locale: Locale }) {
@@ -423,6 +386,7 @@ export function PortfolioSite({ locale }: { locale: Locale }) {
     window.localStorage.setItem("ryutaro-motion", next ? "off" : "on");
   };
   const languagePath = locale === "ja" ? "/en/" : "/";
+  const otherProjects = projects.filter((project) => !featuredCases.some((item) => item.id === project.id));
   return (
     <div className={"site-shell" + (motionReady && !motionOff ? " has-motion" : "")} data-motion={motionOff ? "off" : "on"} ref={siteRef}>
       <div className="pointer-light" aria-hidden="true" />
@@ -463,106 +427,59 @@ export function PortfolioSite({ locale }: { locale: Locale }) {
           <MotionBackdrop stopped={!motionReady || motionOff} />
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-content">
-            <div className="hero-eyebrow">{t.eyebrow}</div>
             <h1>{t.heroLine}<br /><span>{t.heroAccent}</span></h1>
-            <p className="hero-name">{identity.name[locale]}</p>
-            <div className="hero-body">{t.heroBody.map((paragraph, index) => <p key={index}>{paragraph.map((phrase) => <span className={locale === "ja" ? "hero-phrase" : undefined} key={phrase}>{phrase}</span>)}</p>)}</div>
-            <p className="hero-role"><RoleText locale={locale} /></p>
+            <div className="hero-body">{t.heroBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            <dl className="hero-facts">{t.facts.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
             <div className="hero-buttons">
-              <div className="magnetic-wrap"><a className="primary-action" href="#agents">{t.heroPrimary} <ArrowUpRight size={18} /></a></div>
-              <div className="magnetic-wrap"><a className="secondary-action" href="#about">{t.heroSecondary} <ArrowDown size={17} /></a></div>
+              <div className="magnetic-wrap"><a className="primary-action" href="#industries">{t.heroPrimary} <ArrowDown size={17} /></a></div>
+              <div className="magnetic-wrap"><a className="secondary-action" href="#contact">{t.heroSecondary} <ArrowUpRight size={18} /></a></div>
             </div>
+            <p className="hero-role">{identity.name[locale]}　<RoleText locale={locale} /></p>
           </div>
-          <a className="scroll-cue" href="#agents"><MousePointer2 size={16} strokeWidth={1.5} /> {t.scroll} <ChevronDown size={15} /></a>
+          <a className="scroll-cue" href="#industries"><MousePointer2 size={16} strokeWidth={1.5} /> {locale === "ja" ? "下へ" : "Scroll"} <ChevronDown size={15} /></a>
         </section>
-        <section className="agents section" id="agents" aria-labelledby="agent-title">
+        <section className="industries section" id="industries" aria-labelledby="industries-title">
+          <div className="section-inner">
+            <div className="section-heading">
+              <h2 id="industries-title">{industryCopy[locale].title}</h2>
+              <p>{industryCopy[locale].body}</p>
+            </div>
+            <table className="industry-table">
+              <thead><tr>{industryCopy[locale].heads.map((head) => <th scope="col" key={head}>{head}</th>)}</tr></thead>
+              <tbody>{industries.map((row) => (
+                <tr key={row.id}>
+                  <th scope="row">{row.field[locale]}</th>
+                  <td>{row.problem[locale]}</td>
+                  <td><button type="button" className="note-link" onClick={(event) => openProject(projects.find((p) => p.id === row.id)!, event.currentTarget)}>{row.built[locale]}<ArrowUpRight size={15} /></button></td>
+                  <td><span className={"status-chip status-" + row.status}>{statusLabels[row.status][locale]}</span><span className="status-result">{row.result[locale]}</span></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </section>
+        <section className="agents section" id="cases" aria-labelledby="cases-title">
           <div className="section-inner">
             <div className="agent-editorial section-heading">
-              <div><span className="section-kicker">{agentIntro[locale].label}</span>
-                <h2 id="agent-title">{agentIntro[locale].title}</h2></div>
-              <p>{agentIntro[locale].body}</p>
+              <h2 id="cases-title">{casesIntro[locale].title}</h2>
+              <p>{casesIntro[locale].body}</p>
             </div>
-            {agentCases.map(item => {
-              const notes = item[locale];
-              const project = projects.find(p => p.id === item.id)!;
+            {featuredCases.map((item) => {
+              const project = projects.find((p) => p.id === item.id)!;
               return <article className="agent-entry" key={item.id}>
                 <div className="agent-story">
-                  <div className="agent-overline"><span>CASE / {item.index}</span><span>{notes.label}</span></div>
-                  <h3>{notes.name}</h3>
-                  <div className="agent-status">{notes.status}</div>
-                  <dl>{([[agentIntro[locale].built, notes.built],[agentIntro[locale].design, notes.design]]).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
-                  <button className="note-link" type="button" onClick={event => openProject(project, event.currentTarget)}>{agentIntro[locale].detail}<ArrowUpRight size={16}/></button>
+                  <div className="agent-status">{item.status[locale]}</div>
+                  <h3>{item.name[locale]}</h3>
+                  <dl>{item.rows[locale].map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+                  <button className="note-link" type="button" onClick={(event) => openProject(project, event.currentTarget)}>{casesIntro[locale].detail}<ArrowUpRight size={16} /></button>
                 </div>
-                <figure className="agent-figure"><div><img src={project.image} alt={project.alt[locale]} loading="lazy"/></div><figcaption><span>FIG. {item.index}</span>{notes.caption}</figcaption></figure>
+                <figure className="agent-figure"><div><img src={project.image} alt={project.alt[locale]} loading="lazy" /></div><figcaption>{item.caption[locale]}</figcaption></figure>
               </article>;
             })}
           </div>
         </section>
-        <section className="about section" id="about">
-          <div className="section-inner about-grid">
-            <div className="about-copy reveal">
-              <span className="section-kicker">{t.aboutEyebrow}</span>
-              <h2>{t.aboutTitle}</h2>
-              <div className="about-identity">
-                <img src={identity.portrait} alt={locale === "ja" ? "R.T.の本人写真" : "Portrait of R.T."} width={283} height={345} loading="lazy" />
-                <div><strong>{t.aboutLead}</strong><p className="about-role"><RoleText locale={locale} /></p></div>
-              </div>
-              <div className="about-body">{t.aboutBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-              <section className="career-preferences" aria-labelledby="career-preferences-title">
-                <h3 id="career-preferences-title">{t.interestsTitle}</h3>
-                <ol>
-                  {careerInterests.map((interest, index) => (
-                    <li key={interest.ja}><span>{t.preferenceLabel[index]}</span>{interest[locale]}</li>
-                  ))}
-                </ol>
-              </section>
-            </div>
-            <div className="about-card-grid">
-              {t.aboutCards.map(([number, title, body], index) => (
-                <div className="about-card reveal" key={number} data-motion-index={index}>
-                  <span className="about-card-number">{number}</span>
-                  <Check size={23} strokeWidth={1.5} />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="skills section" id="skills">
-          <div className="section-inner">
-            <div className="section-heading centered reveal">
-              <span className="section-kicker">{t.skillsEyebrow}</span>
-              <h2>{locale === "ja" ? t.skillsTitle.map((phrase) => <span className="heading-phrase" key={phrase}>{phrase}</span>) : t.skillsTitle.join("")}</h2>
-              <p>{locale === "ja" ? t.skillsBody.map((phrase) => <span className="copy-phrase" key={phrase}>{phrase}</span>) : t.skillsBody.join("")}</p>
-            </div>
-            <div className="skill-grid">
-              {skills.map((skill, index) => (
-                <article className={"skill-card " + skill.theme + " reveal"} key={skill.number} data-motion-index={index}>
-                  <span className="skill-giant-number">{skill.number}</span>
-                  <div className="skill-content">
-                    <span className="skill-index">/ {skill.number}</span>
-                    <h3>{skill.title[locale]}</h3>
-                    <p>{skill.body[locale]}</p>
-                    <div className="tag-row">{skill.tags.map((tag) => <span className="skill-tag" key={tag.ja}>{tag[locale]}</span>)}</div>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="marketing-focus reveal">
-              {t.skillFocus.map(([label, body]) => (
-                <div className="marketing-focus-item" key={label}>
-                  <h3>{label}</h3>
-                  <p>{body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
         <section className="projects section" id="projects">
           <div className="section-inner">
-            <div className="section-heading projects-heading reveal">
-              <span className="section-kicker">{t.projectsEyebrow}</span>
+            <div className="section-heading projects-heading">
               <div className="projects-title-row">
                 <h2>{t.projectsTitle}</h2>
                 <button className="all-projects" type="button" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>
@@ -572,28 +489,58 @@ export function PortfolioSite({ locale }: { locale: Locale }) {
               <p>{t.projectsBody}</p>
             </div>
             <div className="project-grid">
-              {(showAll ? projects : projects.slice(0, 5)).map((project, index) => (
+              {(showAll ? otherProjects : otherProjects.slice(0, 4)).map((project, index) => (
                 <ProjectCard key={project.id} index={index} project={project} locale={locale} onExpand={openProject} />
               ))}
             </div>
             <p className="project-note">{t.workNote}</p>
           </div>
         </section>
-        <section className="stats-section">
+        <section className="request section" id="request" aria-labelledby="request-title">
           <div className="section-inner">
-            <span className="section-kicker">{t.statsEyebrow}</span>
-            <div className="stats-grid">
-              {t.stats.map(([number, label]) => (
-                <CountedStat value={number} label={label} stopped={motionOff} key={label} />
-              ))}
+            <div className="section-heading"><h2 id="request-title">{requestGuide[locale].title}</h2></div>
+            <div className="request-grid">
+              <div>
+                <h3>{requestGuide[locale].can}</h3>
+                <ul>{requestGuide[locale].canItems.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div>
+                <h3>{requestGuide[locale].flow}</h3>
+                <ol>{requestGuide[locale].flowItems.map((item) => <li key={item}>{item}</li>)}</ol>
+              </div>
+            </div>
+            <dl className="request-terms">{requestGuide[locale].terms.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+          </div>
+        </section>
+        <section className="about section" id="about">
+          <div className="section-inner about-grid">
+            <div className="about-copy">
+              <h2>{t.aboutTitle}</h2>
+              <div className="about-identity">
+                <img src={identity.portrait} alt={locale === "ja" ? "R.T.の本人写真" : "Portrait of R.T."} width={283} height={345} loading="lazy" />
+                <div><strong>{t.aboutLead}</strong><p className="about-role"><RoleText locale={locale} /></p></div>
+              </div>
+              <div className="about-body">{t.aboutBody.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            </div>
+            <div className="career-column">
+              <h3>{career[locale].title}</h3>
+              <ol className="career-list">{career[locale].items.map(([period, kind, body]) => <li key={period}><span>{period}</span><strong>{kind}</strong><p>{body}</p></li>)}</ol>
+              <p className="career-license">{career[locale].license}</p>
+              <section className="career-preferences" aria-labelledby="career-preferences-title">
+                <h3 id="career-preferences-title">{t.interestsTitle}</h3>
+                <ol>
+                  {careerInterests.map((interest, index) => (
+                    <li key={interest.ja}><span>{t.preferenceLabel[index]}</span>{interest[locale]}</li>
+                  ))}
+                </ol>
+              </section>
             </div>
           </div>
         </section>
         <section className="contact section" id="contact">
-          <div className="section-inner contact-inner reveal">
-            <span className="section-kicker">{t.contactEyebrow}</span>
+          <div className="section-inner contact-inner">
             <h2>{t.contactTitle}</h2>
-            <p>{locale === "ja" ? t.contactBody.map((phrase) => <span className="copy-phrase" key={phrase}>{phrase}</span>) : t.contactBody.join("")}</p>
+            <p>{t.contactBody}</p>
             <div className="contact-actions">
               <a className="primary-action" href={identity.wantedly} target="_blank" rel="noopener noreferrer">{t.contactPrimary} <ArrowUpRight size={18} /></a>
               <a className="secondary-action" href={identity.github} target="_blank" rel="noopener noreferrer">{t.contactSecondary} <ArrowUpRight size={18} /></a>

@@ -8,7 +8,7 @@ const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryutaro-portfolio-orpin.vercel.app"),
   title: "R.T. | AI Adoption Support & Workflow Automation",
-  description: "Explore how R.T. applies AI to field work: a settlement system used in appliance repair, and two prototypes tested on-device: photo-based estimation and voice-based answer support.",
+  description: "R.T.'s workflow improvement portfolio: an intake-to-settlement system, hospital inventory management, a photo-based estimate assistant, and more, organized by industry.",
   openGraph: { title: "R.T. | AI Adoption Support & Workflow Automation", siteName: "R.T. Portfolio", type: "website" },
   twitter: { card: "summary", title: "R.T. | AI Adoption Support & Workflow Automation" },
   alternates: { canonical: "/en/", languages: { ja: "/", en: "/en/", "x-default": "/" } },

@@ -8,8 +8,23 @@ type WorkProfile = {
 const line = (tool: string, ja: string, en: string) => ({ tool, use: { ja, en } });
 
 export const workProfiles: Readonly<Record<string, WorkProfile | undefined>> = {
+  "retail-forecast": {
+    role: { ja: "データの確認、予測方式の比較、未来の情報が混ざらないかの確認、報告書の作成を、生成AIを活用して担当しました。", en: "I checked the data, compared methods, verified there was no future-data leakage, and wrote the report, with generative AI assistance." },
+    stack: [
+      line("Python / pandas / NumPy", "日次の販売データを週単位に集計し、3方式の予測と誤差の比較を実行。", "Aggregates daily sales into weeks and runs and compares three forecast methods."),
+      line("過去時点の模擬運用 / Backtesting", "各時点までの実績だけを使って13回予測し、方式を選択。", "Forecasts from 13 past points using only data available then."),
+    ],
+  },
+  "whitepaper-rag": {
+    role: { ja: "利用場面の設定、検索と回答の仕組み、根拠の表示、回答の保留、評価を、生成AIを活用して担当しました。", en: "I framed the use case and built retrieval, answering, evidence display, withholding, and evaluation, with generative AI assistance." },
+    stack: [
+      line("BM25 / E5", "キーワード検索と意味の近さによる検索を併用。", "Combines keyword search and semantic vector search."),
+      line("ローカルLLM / Local LLM", "手元のパソコンで回答を生成し、根拠がない場合は保留。", "Generates answers locally and withholds them without evidence."),
+      line("Python", "資料の取り込み、検索、評価の実行。", "Document ingestion, retrieval, and evaluation."),
+    ],
+  },
   "photo-estimate": {
-    role: { ja: "要件定義、見積フロー・画面設計、試作実装、現場写真を使った動作検証を担当。AIが候補を出す工程と、担当者が見積を確定する工程を分けました。", en: "Defined requirements, designed the estimate workflow and screens, implemented the prototype, and tested with site photos. I separated AI suggestions from human approval." },
+    role: { ja: "要件定義、見積フロー・画面設計、実装、現場写真を使った動作検証を担当。AIが候補を出す工程と、担当者が見積を確定する工程を分けました。", en: "Defined requirements, designed the estimate workflow and screens, implemented it, and tested with site photos. I separated AI suggestions from human approval." },
     stack: [
       line("Next.js / React / TypeScript / Tailwind CSS", "現場写真と工事条件を入力し、候補と見積履歴を確認する画面を実装。", "Builds the screens for entering photos and job conditions and reviewing suggestions and estimate history."),
       line("sharp / Zod", "画像の前処理と、AIの抽出結果の形式チェック。", "Preprocesses images and validates the structure of AI extraction results."),
