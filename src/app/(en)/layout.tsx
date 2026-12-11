@@ -7,10 +7,10 @@ const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryutaro-portfolio-orpin.vercel.app"),
-  title: "R.T. | AI Adoption Support & Workflow Automation",
+  title: "R.T. | AI Adoption Support & AI Consulting",
   description: "R.T.'s workflow improvement portfolio: an intake-to-settlement system, hospital inventory management, a photo-based estimate assistant, and more, organized by industry.",
-  openGraph: { title: "R.T. | AI Adoption Support & Workflow Automation", siteName: "R.T. Portfolio", type: "website" },
-  twitter: { card: "summary", title: "R.T. | AI Adoption Support & Workflow Automation" },
+  openGraph: { title: "R.T. | AI Adoption Support & AI Consulting", siteName: "R.T. Portfolio", type: "website" },
+  twitter: { card: "summary", title: "R.T. | AI Adoption Support & AI Consulting" },
   alternates: { canonical: "/en/", languages: { ja: "/", en: "/en/", "x-default": "/" } },
   robots: { index: true, follow: true },
 };

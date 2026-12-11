@@ -42,8 +42,8 @@ export type Project = {
 export const identity = {
   name: { ja: "R.T.", en: "R.T." },
   roles: {
-    ja: "AI導入支援・業務自動化・業務システム開発",
-    en: "AI adoption support, workflow automation, and business system development",
+    ja: "AI導入支援・AIコンサルティング・業務改善",
+    en: "AI adoption support, AI consulting, and workflow improvement",
   },
   wantedly: "https://www.wantedly.com/id/ryuuuta6o",
   github: "https://github.com/ryuuuta6o/",
@@ -51,9 +51,9 @@ export const identity = {
 };
 
 export const careerInterests: Localized[] = [
-  { ja: "AI導入支援・業務自動化・生成AI活用支援", en: "AI adoption support, workflow automation, and generative AI enablement" },
+  { ja: "AI導入支援・AIコンサルティング（聞き取りから導入後の改善まで）", en: "AI adoption support and AI consulting, from discovery to post-launch improvement" },
+  { ja: "FDE（お客様の現場に入り、聞きながら仕組みをつくる）", en: "Forward deployed engineering: building on site alongside the customer" },
   { ja: "ソリューションエンジニア・業務システム導入支援", en: "Solutions engineering and business systems implementation support" },
-  { ja: "AI活用Webマーケティング・SEO／AIO・Webサイト／LP改善", en: "AI-assisted web marketing, SEO and AI search, and website and landing page improvement" },
 ];
 
 export const copy = {
@@ -62,7 +62,7 @@ export const copy = {
     hire: "相談する",
     heroLine: "現場の業務を、",
     heroAccent: "AIで使える仕組みに。",
-    heroBody: ["受付、見積、在庫、精算などの仕事を聞き取り、要件づくりから実装、使いはじめた後の直しまで担当します。"],
+    heroBody: ["受付、見積、在庫、精算などの仕事を聞き取り、AIに任せる部分と人が確かめる部分を決めて、導入後の直しまで担当します。"],
     facts: [
       ["月約50件", "自作の受付・精算システムで扱った案件（2026年10月時点の記録）"],
       ["約6か月", "病院向け在庫システムの開発。導入先で利用が継続"],
@@ -74,7 +74,7 @@ export const copy = {
     aboutLead: "R.T.",
     aboutBody: [
       "昇降機の保守と家電の修理で、利用者の話を聞き、原因を切り分けて説明する仕事をしてきました。",
-      "いまは生成AIを使って業務のWebアプリをつくっています。要件、画面、例外の扱いは自分で判断し、動かして確かめてから使います。",
+      "いまは、困りごとを聞いてAIに任せる部分を決め、生成AIで業務の仕組みをつくっています。要件、画面、例外の扱いは自分で判断し、動かして確かめてから使います。",
     ],
     interestsTitle: "希望する仕事",
     preferenceLabel: ["第一希望", "第二希望", "第三希望"],
@@ -102,7 +102,7 @@ export const copy = {
     hire: "Get in touch",
     heroLine: "Field work,",
     heroAccent: "turned into AI workflows.",
-    heroBody: ["I learn how intake, estimates, inventory, and settlement run, then handle requirements, implementation, and improvements after launch."],
+    heroBody: ["I learn how intake, estimates, inventory, and settlement run, decide what AI handles and what people check, and keep improving after launch."],
     facts: [
       ["~50/month", "Cases handled by my own intake-to-settlement system (records as of Oct 2026)"],
       ["~6 months", "Hospital inventory system build; still in use"],
@@ -114,7 +114,7 @@ export const copy = {
     aboutLead: "R.T.",
     aboutBody: [
       "Elevator maintenance and appliance repair taught me to listen, isolate causes, and explain them clearly.",
-      "Today I build business web apps with generative AI. I decide requirements, screens, and exception handling, and test before use.",
+      "Today I listen to the problem, decide what to hand to AI, and build the workflow with generative AI. I decide requirements, screens, and exception handling, and test before use.",
     ],
     interestsTitle: "Roles I am seeking",
     preferenceLabel: ["First preference", "Second preference", "Third preference"],
