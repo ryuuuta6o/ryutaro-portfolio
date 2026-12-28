@@ -159,7 +159,7 @@ const projectEntries: Project[] = [
   title: { ja: "白書を調べるチャット", en: "White Paper Research Chat" },
   category: { ja: "資料検索AI", en: "Document search AI" },
   summary: { ja: "340ページの公開資料を対象に、根拠ページを示して回答。資料にない内容は回答を保留します。", en: "Answers from a 340-page public document with page evidence, and holds back when the answer is not in it." },
-  detail: { ja: "公開されている2024年版ものづくり白書（340ページ）を対象にした調査チャットです。キーワード検索（BM25）とベクトル検索を併用し、手元のパソコンで動くAIが根拠ページを示して回答します。資料内の固定21問はすべて正答しました。別に用意した4問では、完全な正答2問、部分的な正答1問、適切な保留1問でした。", en: "A research chat over the public 2024 Japanese Manufacturing White Paper (340 pages). It combines BM25 keyword search with vector search, and a locally run model answers with page evidence. All 21 fixed in-document questions were answered correctly; on four separate questions: two fully correct, one partly correct, one appropriately withheld." },
+  detail: { ja: "公開されている2024年版ものづくり白書（340ページ）を対象にした調査チャットです。キーワード検索（BM25）とベクトル検索を併用し、手元のパソコンで動くAIが根拠ページを示して回答します。別に用意した4問では、完全な正答2問、部分的な正答1問、適切な保留1問でした。", en: "A research chat over the public 2024 Japanese Manufacturing White Paper (340 pages). It combines BM25 keyword search with vector search, and a locally run model answers with page evidence. On four separate questions: two fully correct, one partly correct, one appropriately withheld." },
   image: "/sites/ryutaro/whitepaper-rag-screen.jpg",
   alt: { ja: "質問を入力する調査チャットと、回答の根拠を表示する欄の画面", en: "Research chat screen with a question box and an evidence panel" },
   tags: [{ ja: "Python", en: "Python" }, { ja: "RAG", en: "RAG" }, { ja: "ローカルLLM", en: "Local LLM" }],
@@ -395,7 +395,7 @@ const projectEntries: Project[] = [
     alt: { ja: "世界経済リスクダッシュボードの制作時の画面", en: "Production screen of the Global Economic Risk Dashboard" },
     tags: [{ ja: "ダッシュボード", en: "Dashboard" }, { ja: "情報整理", en: "Information design" }],
     badge: { ja: "制作時の画面", en: "Production screen" },
-    status: { ja: "2026年6月～現在・公開中", en: "June 2026 – present · live" },
+    status: { ja: "2026年6月～12月・公開中", en: "June – December 2026 · live" },
     href: "https://macro-crisis-dashboard.vercel.app/",
   },
 {
