@@ -65,7 +65,7 @@ export const copy = {
     heroBody: ["受付、見積、在庫、精算などの仕事を聞き取り、AIに任せる部分と人が確かめる部分を決めて、導入後の直しまで担当します。"],
     facts: [
       ["月約50件", "自作の受付・精算システムで扱った案件（2026年10月時点の記録）"],
-      ["約6か月", "病院向け在庫システムの開発。導入先で利用が継続"],
+      ["約7か月", "病院向け在庫システムの構築・サポート。導入先で利用が継続"],
       ["35→74件", "制作・改善したサイトの検索クリック（28日間の比較）"],
     ],
     heroPrimary: "業種別の実績を見る",
@@ -79,7 +79,7 @@ export const copy = {
     interestsTitle: "希望する仕事",
     preferenceLabel: ["第一希望", "第二希望", "第三希望"],
     projectsTitle: "ほかの制作実績",
-    projectsBody: "需要予測と資料検索のデモ、録画ツール、ホテル予約デモ、Web制作です。",
+    projectsBody: "需要予測、資料検索、録画ツール、ホテル予約、経済指標ダッシュボード、Web制作です。",
     viewAll: "残りも表示する",
     viewLess: "一部だけ表示する",
     viewDetails: "作品詳細を見る",
@@ -143,7 +143,7 @@ const projectEntries: Project[] = [
 {
   id: "retail-forecast", number: "",
   title: { ja: "小売の販売数予測", en: "Retail Sales Forecast" },
-  category: { ja: "データ分析・デモ", en: "Data analysis · demo" },
+  category: { ja: "データ分析", en: "Data analysis" },
   summary: { ja: "10店舗×50商品の4週間先の販売数を予測。3方式を過去13回の模擬運用で比較し、季節調整の方式を採用しました。", en: "Forecasts four weeks of sales for 10 stores × 50 items. Compared three methods over 13 simulated runs and chose a seasonal one." },
   detail: { ja: "週1回の発注を想定し、店舗・商品ごとの週間販売数を4週間先まで予測しました。方式の選択に使っていない最終4週間で、平均誤差（MAE）は14.08個。前年同週の実績を使う方式は22.14個、直近4週平均は109.20個でした。予測に未来の情報が混ざらないことも確認しています。実店舗での運用実績はありません。", en: "Weekly sales per store and item, four weeks ahead, for a weekly ordering cycle. On the final four weeks, held out from method selection, mean absolute error was 14.08 units, against 22.14 for the same week last year and 109.20 for a recent four-week average. I checked that no future data leaked into forecasts. It has not been deployed in a live store." },
   image: "/sites/ryutaro/retail-forecast-cover.jpg",
@@ -152,19 +152,19 @@ const projectEntries: Project[] = [
   alt: { ja: "3つの予測方式の平均誤差を比べた報告書の画面", en: "Report page comparing the mean error of three forecast methods" },
   tags: [{ ja: "Python", en: "Python" }, { ja: "需要予測", en: "Forecasting" }],
   badge: { ja: "報告書の一部", en: "Report excerpt" },
-  status: { ja: "デモ・コード非公開", en: "Demo · source not published" },
+  status: { ja: "2026年12月・コード非公開", en: "December 2026 · source not published" },
 },
 {
   id: "whitepaper-rag", number: "",
   title: { ja: "白書を調べるチャット", en: "White Paper Research Chat" },
-  category: { ja: "資料検索AI・デモ", en: "Document search AI · demo" },
+  category: { ja: "資料検索AI", en: "Document search AI" },
   summary: { ja: "340ページの公開資料を対象に、根拠ページを示して回答。資料にない内容は回答を保留します。", en: "Answers from a 340-page public document with page evidence, and holds back when the answer is not in it." },
   detail: { ja: "公開されている2024年版ものづくり白書（340ページ）を対象にした調査チャットです。キーワード検索（BM25）とベクトル検索を併用し、手元のパソコンで動くAIが根拠ページを示して回答します。資料内の固定21問はすべて正答しました。別に用意した4問では、完全な正答2問、部分的な正答1問、適切な保留1問でした。", en: "A research chat over the public 2024 Japanese Manufacturing White Paper (340 pages). It combines BM25 keyword search with vector search, and a locally run model answers with page evidence. All 21 fixed in-document questions were answered correctly; on four separate questions: two fully correct, one partly correct, one appropriately withheld." },
   image: "/sites/ryutaro/whitepaper-rag-screen.jpg",
   alt: { ja: "質問を入力する調査チャットと、回答の根拠を表示する欄の画面", en: "Research chat screen with a question box and an evidence panel" },
   tags: [{ ja: "Python", en: "Python" }, { ja: "RAG", en: "RAG" }, { ja: "ローカルLLM", en: "Local LLM" }],
   badge: { ja: "実画面", en: "Actual screen" },
-  status: { ja: "デモ・コード非公開", en: "Demo · source not published" },
+  status: { ja: "2026年12月・コード非公開", en: "December 2026 · source not published" },
 },
 {
   "id": "hospital-inventory",
@@ -182,8 +182,8 @@ const projectEntries: Project[] = [
     "en": "When a supply reaches its reorder point, staff receive an alert and an AI-drafted order email to review and send."
   },
   "detail": {
-    "ja": "病院の備品管理システムを約6か月で開発しました。在庫表とプリンターを連携し、残数が設定値まで減ると発注時期を自動で通知します。担当者は画面横のチャットで対象品目を確認し、AIが下書きした発注メールを見直してから送信できます。画像は架空の備品データを使った参考画面です。実際の院内画面や医療機関名は掲載していません。",
-    "en": "I built this hospital supplies system in about six months. It links the inventory register to a printer and notifies staff when stock reaches a preset reorder level. Staff can check the items in the chat sidebar, review the order email drafted by AI, and send it themselves. The reference screen uses fictional supply data; it does not show the actual hospital interface or identify the institution."
+    "ja": "病院の備品管理システムを、サポートも含めて約7か月（2026年6月～12月）担当しました。在庫表とプリンターを連携し、残数が設定値まで減ると発注時期を自動で通知します。担当者は画面横のチャットで対象品目を確認し、AIが下書きした発注メールを見直してから送信できます。画像は架空の備品データを使った参考画面です。実際の院内画面や医療機関名は掲載していません。",
+    "en": "I built and supported this hospital supplies system over about seven months (June–December 2026). It links the inventory register to a printer and notifies staff when stock reaches a preset reorder level. Staff can check the items in the chat sidebar, review the order email drafted by AI, and send it themselves. The reference screen uses fictional supply data; it does not show the actual hospital interface or identify the institution."
   },
   "image": "/sites/ryutaro/hospital-inventory-reference.webp",
   "alt": {
@@ -213,7 +213,7 @@ const projectEntries: Project[] = [
     "en": "Reference screen · fictional data"
   },
   "status": {
-    "ja": "非公開・制作約6か月",
+    "ja": "非公開・約7か月（2026年6月～12月）",
     "en": "Confidential · approx. 6 months"
   }
 },
@@ -268,20 +268,20 @@ const projectEntries: Project[] = [
   "id": "hotel-demo",
   "number": "12",
   "title": {
-    "ja": "ホテル予約デモ",
-    "en": "Hotel Booking Demo"
+    "ja": "ホテル予約システム",
+    "en": "Hotel Booking System"
   },
   "category": {
-    "ja": "予約UI・デモ制作",
-    "en": "Booking interface · demo"
+    "ja": "予約システム・導入済み",
+    "en": "Booking system · deployed"
   },
   "summary": {
     "ja": "予約一覧・空室・料金を確認できる管理画面と、宿泊者向けの予約画面を制作。",
     "en": "Built the management dashboard for bookings, availability, and rates, and a separate booking screen for guests."
   },
   "detail": {
-    "ja": "ホテル予約管理システムのデモを制作しました。管理側はダッシュボード、予約一覧、空室・料金の確認、ホテル切り替えに対応。宿泊者向け予約画面も用意しています。参考画面は架空データを表示した実際のデモ画面です。サイトを見るにはChatGPTログインが必要です。",
-    "en": "Built a hotel booking management demo. It includes a dashboard, a reservation list, availability and rates, switching between hotels, and a separate guest booking screen. The reference image shows the actual interface with fictional data. ChatGPT sign-in is required to view the demo."
+    "ja": "ホテル予約管理システムを制作し、ホテルに導入しました（2026年7月～12月、約6か月）。管理側はダッシュボード、予約一覧、空室・料金の確認、ホテル切り替えに対応。宿泊者向け予約画面も用意しています。参考画面とリンク先は、架空データを表示した確認用の画面です。閲覧にはChatGPTログインが必要です。",
+    "en": "Built a hotel booking management system and deployed it at a hotel (July–December 2026, about six months). It includes a dashboard, a reservation list, availability and rates, switching between hotels, and a separate guest booking screen. The reference image shows the actual interface with fictional data. The linked site is a preview with fictional data and requires ChatGPT sign-in."
   },
   "image": "/sites/ryutaro/hotel-demo-dashboard.jpg",
   "alt": {
@@ -304,8 +304,8 @@ const projectEntries: Project[] = [
   },
   "href": "https://staynote-hotel-demo-ryu.ryuuuta6o.chatgpt.site/",
   "status": {
-    "ja": "デモ・閲覧にはChatGPTログインが必要",
-    "en": "Demo · ChatGPT sign-in required"
+    "ja": "約6か月・閲覧にはChatGPTログインが必要",
+    "en": "About six months · ChatGPT sign-in required"
   }
 },
   {
@@ -319,6 +319,7 @@ const projectEntries: Project[] = [
     tags: [{ ja: "Webサイト", en: "Website" }, { ja: "導線設計", en: "User flow" }],
     badge: { ja: "サイト画面", en: "Website screen" },
     href: "https://kynacservice.com/",
+    status: { ja: "2026年5月～11月", en: "May–November 2026" },
   },
   {
     id: "aircon-lp", number: "02",
@@ -333,6 +334,7 @@ const projectEntries: Project[] = [
     tags: [{ ja: "LP", en: "Landing page" }, { ja: "縦長画面", en: "Long-form screen" }],
     badge: { ja: "LP実画面", en: "Actual LP screen" },
     href: "https://ouchi-aircon-lp.vercel.app/",
+    status: { ja: "2026年6月", en: "June 2026" },
   },
   {
     id: "settlement", number: "04",
@@ -385,14 +387,15 @@ const projectEntries: Project[] = [
   },
   {
     id: "macro", number: "06",
-    title: { ja: "世界経済リスクダッシュボード", en: "Global Economic Risk Dashboard" },
+    title: { ja: "経済指標ダッシュボード「Macro Crisis Dashboard」", en: "Macro Crisis Dashboard" },
     category: { ja: "データ可視化", en: "Data visualization" },
-    summary: { ja: "経済情報を一覧し、変化を読み取るためのダッシュボード。", en: "A dashboard for scanning economic indicators and changes." },
+    summary: { ja: "31の経済指標を集め、危機の兆しを緑・黄・赤で一覧できるサイト。", en: "A site that tracks 31 economic indicators and flags signs of crisis in green, yellow, and red." },
     detail: { ja: "掲載画像は既存ポートフォリオにある制作時の画面です。公開先の現行表示は画像と異なるため、ここでは制作時の実画面として紹介します。数値の精度や投資成果は示していません。", en: "The screenshot is the original portfolio's production screen. The current live destination looks different, so it is presented here as a historical project screen. No claims are made about data accuracy or investment outcomes." },
     image: "/sites/ryutaro/macro-dashboard.webp",
     alt: { ja: "世界経済リスクダッシュボードの制作時の画面", en: "Production screen of the Global Economic Risk Dashboard" },
     tags: [{ ja: "ダッシュボード", en: "Dashboard" }, { ja: "情報整理", en: "Information design" }],
     badge: { ja: "制作時の画面", en: "Production screen" },
+    status: { ja: "2026年6月～現在・公開中", en: "June 2026 – present · live" },
     href: "https://macro-crisis-dashboard.vercel.app/",
   },
 {
@@ -484,6 +487,7 @@ const projectEntries: Project[] = [
     tags: [{ ja: "LP", en: "Landing page" }, { ja: "法人向け", en: "Business audience" }],
     badge: { ja: "LP実画面", en: "Actual LP screen" },
     href: "https://denki-line-lp-demo.vercel.app/",
+    status: { ja: "2026年6月", en: "June 2026" },
   },
   {
     id: "banner", number: "09",
@@ -495,6 +499,7 @@ const projectEntries: Project[] = [
     alt: { ja: "制作した求人訴求向けバナー", en: "Actual recruitment banner design" },
     tags: [{ ja: "バナー", en: "Banner" }, { ja: "求人", en: "Recruitment" }],
     badge: { ja: "制作画像", en: "Actual design" },
+    status: { ja: "2024年～2026年1月", en: "2024 – January 2026" },
   },
   {
     id: "line-menu", number: "10",
@@ -507,12 +512,13 @@ const projectEntries: Project[] = [
     alt: { ja: "制作したLINEリッチメニューのカフェ向けデザイン", en: "Actual cafe-oriented LINE rich menu design" },
     tags: [{ ja: "LINE", en: "LINE" }, { ja: "リッチメニュー", en: "Rich menu" }],
     badge: { ja: "制作画像", en: "Actual design" },
+    status: { ja: "2024年～2026年1月", en: "2024 – January 2026" },
   },
 ];
 
 const projectOrder = [
-  "settlement", "hospital-inventory", "retail-forecast", "whitepaper-rag", "meeting-recorder", "hotel-demo", "ouchi", "aircon-lp",
-  "kyn", "electric-lp", "macro", "banner", "line-menu",
+  "settlement", "hospital-inventory", "retail-forecast", "whitepaper-rag", "meeting-recorder", "hotel-demo", "macro", "ouchi", "kyn",
+  "aircon-lp", "electric-lp", "banner", "line-menu",
 ];
 
 export const projects: Project[] = projectOrder.map((id, index) => {

@@ -57,11 +57,11 @@ export const workProfiles: Readonly<Record<string, WorkProfile | undefined>> = {
     ],
   },
   "hotel-demo": {
-    role: { ja: "要件定義、基本・詳細設計、実装、テスト、デモの保守・改善を担当。宿泊者と管理者それぞれの画面と操作フローを設計しました。", en: "Owned requirements, high-level and detailed design, implementation, testing, and demo maintenance. Designed separate experiences for guests and administrators." },
+    role: { ja: "要件定義、基本・詳細設計、実装、テスト、保守・改善を担当。宿泊者と管理者それぞれの画面と操作フローを設計しました。", en: "Owned requirements, high-level and detailed design, implementation, testing, and maintenance. Designed separate experiences for guests and administrators." },
     stack: [
-      line("ChatGPT Sites", "架空データで確認できる操作デモを公開。", "Hosts the interactive demo with fictional data."),
+      line("PHP / MySQL / JavaScript", "予約と管理の処理を、生成AIを使って実装し、レンタルサーバーで公開。", "Implements booking and administration with generative AI assistance on a rental server."),
       line("予約・管理UI / Booking and admin UI", "宿泊者の予約画面と、複数ホテルの予約・空室・料金を確認する管理画面を分離。", "Separates guest booking from the multi-property admin dashboard for reservations, availability, and rates."),
-      line("デモデータ / Demo data", "架空の予約や空室データで画面と操作を確認。", "Uses fictional reservations and availability to demonstrate the flow."),
+      line("確認用データ / Preview data", "架空の予約や空室データで画面と操作を確認。", "Uses fictional reservations and availability to demonstrate the flow."),
     ],
   },
   ouchi: {
