@@ -4,7 +4,7 @@ type Status = "live" | "client" | "demo" | "proto";
 
 export const statusLabels: Record<Status, Localized> = {
   live: { ja: "実運用", en: "In use" },
-  client: { ja: "導入先で利用中", en: "In use by a client" },
+  client: { ja: "導入済み", en: "Delivered to a client" },
   demo: { ja: "デモ", en: "Demo" },
   proto: { ja: "試作", en: "Prototype" },
 };
@@ -14,7 +14,7 @@ const t = (ja: string, en: string): Localized => ({ ja, en });
 export const industries: { id: string; field: Localized; problem: Localized; built: Localized; status: Status; result: Localized }[] = [
   { id: "settlement", field: t("修理・工事", "Repair and construction"), problem: t("受付から精算までの情報が分かれている", "Job data is scattered from intake to settlement"), built: t("受付・見積・発注・精算システム", "Intake-to-settlement system"), status: "live", result: t("月平均約50件（2026年10月時点の記録）", "About 50 cases a month (records as of Oct 2026)") },
   { id: "photo-estimate", field: t("修理・工事", "Repair and construction"), problem: t("写真と料金表を見比べる見積もりに手間がかかる", "Estimating from photos and price lists takes effort"), built: t("写真見積もり支援AI", "Photo estimate assistant"), status: "client", result: t("実際の工事写真で候補表示を確認", "Suggestions confirmed with real job photos") },
-  { id: "hospital-inventory", field: t("医療", "Healthcare"), problem: t("備品の残数確認と発注準備に手がかかる", "Checking supplies and preparing orders by hand"), built: t("在庫管理と発注メールの下書き", "Inventory alerts and drafted orders"), status: "client", result: t("利用が継続（施設名は非公開）", "Still in use (facility confidential)") },
+  { id: "hospital-inventory", field: t("医療", "Healthcare"), problem: t("備品の残数確認と発注準備に手がかかる", "Checking supplies and preparing orders by hand"), built: t("在庫管理と発注メールの下書き", "Inventory alerts and drafted orders"), status: "client", result: t("構築とサポートを担当（施設名は非公開）", "Built and supported (facility confidential)") },
   { id: "hotel-demo", field: t("宿泊", "Hotels"), problem: t("予約・空室・料金をまとめて確認したい", "See bookings, availability, and rates together"), built: t("予約画面と管理画面", "Booking and admin screens"), status: "client", result: t("ホテルに導入済み", "Deployed at a hotel") },
   { id: "retail-forecast", field: t("小売", "Retail"), problem: t("発注前に、数週間先の販売数の目安がほしい", "Orders need a sales outlook weeks ahead"), built: t("4週間先の販売数予測", "Four-week sales forecast"), status: "demo", result: t("平均誤差14.08個（前年同週方式は22.14個）", "Mean error 14.08 units (last-year baseline 22.14)") },
   { id: "whitepaper-rag", field: t("製造・社内文書", "Manufacturing and documents"), problem: t("長い資料から根拠を探すのに時間がかかる", "Finding evidence in long documents is slow"), built: t("根拠ページを示す調査チャット", "Research chat that cites pages"), status: "demo", result: t("根拠ページを示して回答", "Answers with page citations") },

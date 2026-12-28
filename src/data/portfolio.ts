@@ -65,7 +65,7 @@ export const copy = {
     heroBody: ["受付、見積、在庫、精算などの仕事を聞き取り、AIに任せる部分と人が確かめる部分を決めて、導入後の直しまで担当します。"],
     facts: [
       ["月約50件", "自作の受付・精算システムで扱った案件（2026年10月時点の記録）"],
-      ["約7か月", "病院向け在庫システムの構築・サポート。導入先で利用が継続"],
+      ["約7か月", "病院向け在庫システムの構築・サポート"],
       ["35→74件", "制作・改善したサイトの検索クリック（28日間の比較）"],
     ],
     heroPrimary: "業種別の実績を見る",
@@ -95,7 +95,7 @@ export const copy = {
     motionOff: "動きをOFF",
     motionOn: "動きをON",
     modalLabel: "作品の詳細",
-    workNote: "作品詳細では、実運用・導入先で利用中・デモ・試作を区別し、担当した範囲と確認できた結果を紹介しています。",
+    workNote: "作品詳細では、実運用・導入済み・デモ・試作を区別し、担当した範囲と確認できた結果を紹介しています。",
   },
   en: {
     nav: ["Industries", "Featured", "More work", "Services", "Career"],
@@ -105,7 +105,7 @@ export const copy = {
     heroBody: ["I learn how intake, estimates, inventory, and settlement run, decide what AI handles and what people check, and keep improving after launch."],
     facts: [
       ["~50/month", "Cases handled by my own intake-to-settlement system (records as of Oct 2026)"],
-      ["~6 months", "Hospital inventory system build; still in use"],
+      ["~6 months", "Hospital inventory system build and support"],
       ["35→74", "Search clicks on a site I built and improved (28-day periods)"],
     ],
     heroPrimary: "See work by industry",
