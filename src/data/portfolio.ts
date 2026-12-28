@@ -517,7 +517,7 @@ const projectEntries: Project[] = [
 ];
 
 const projectOrder = [
-  "settlement", "hospital-inventory", "retail-forecast", "whitepaper-rag", "meeting-recorder", "hotel-demo", "macro", "ouchi", "kyn",
+  "settlement", "hospital-inventory", "hotel-demo", "macro", "retail-forecast", "whitepaper-rag", "meeting-recorder", "ouchi", "kyn",
   "aircon-lp", "electric-lp", "banner", "line-menu",
 ];
 
