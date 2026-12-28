@@ -458,8 +458,8 @@ const projectEntries: Project[] = [
         "en": "Recent search data · equal 28-day periods"
       },
       "body": {
-        "ja": "2026/9/24〜10/21：クリック35、表示1,506、CTR 2.32%。2026/10/22〜11/18：クリック74、表示4,427、CTR 1.67%。クリックは約2.1倍、表示は約2.9倍ですが、CTRは低下しています。",
-        "en": "September 24–October 21, 2026: 35 clicks, 1,506 impressions, 2.32% CTR. October 22–November 18: 74 clicks, 4,427 impressions, 1.67% CTR. Clicks increased about 2.1× and impressions about 2.9×, while CTR declined."
+        "ja": "2026/9/24〜10/21：クリック35、表示1,506。2026/10/22〜11/18：クリック74、表示4,427。クリックは約2.1倍、表示は約2.9倍です。",
+        "en": "September 24–October 21, 2026: 35 clicks, 1,506 impressions. October 22–November 18: 74 clicks, 4,427 impressions. Clicks increased about 2.1× and impressions about 2.9×."
       }
     },
     {
